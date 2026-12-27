@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  budgets      Budget[]
+  transactions Transaction[]
+  wedding      Wedding?
+}
+model Budget {
+  id       String    @id @default(cuid())
+  userId   String
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  month    String
+  salary   Int
+  savings  Int
+  wedding  Int       @default(0) // setoran nikah bulan ini
+  expenses Expense[]
+  incomes  Income[]
+  @@unique([userId, month])
+}
+model Expense {
+  id       String @id @default(cuid())
+  budgetId String
+  budget   Budget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+  name     String
+  amount   Int
+  position Int    @default(0)
+}
+model Income {
+  id       String @id @default(cuid())
+  budgetId String
+  budget   Budget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+  name     String
+  amount   Int
+  position Int    @default(0)
+}
+model Transaction {
+  id       String @id @default(cuid())
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date     String
+  category String
+  note     String
+  amount   Int
+  @@index([userId, date])
+}
+model Wedding {
+  userId   String           @id
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date     String           // YYYY-MM
+  target   Int
+  reserve  Int              @default(10) // persen
+  items    WeddingItem[]
+  deposits WeddingDeposit[]
+}
+model WeddingItem {
+  id        String  @id @default(cuid())
+  weddingId String
+  wedding   Wedding @relation(fields: [weddingId], references: [userId], onDelete: Cascade)
+  name      String
+  qty       Int
+  price     Int
+  paid      Int
+}
+model WeddingDeposit {
+  id        String  @id @default(cuid())
+  weddingId String
+  wedding   Wedding @relation(fields: [weddingId], references: [userId], onDelete: Cascade)
+  name      String
+  amount    Int
+}
