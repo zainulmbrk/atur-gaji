@@ -2,6 +2,7 @@ import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { db } from "@/lib/db";
 
 const secret = () => {
   const s = process.env.AUTH_SECRET;
@@ -20,6 +21,9 @@ export async function requireUserId() {
   const token = (await cookies()).get("session")?.value;
   const key = secret();
   const userId = token ? await jwtVerify(token, key).then((r) => r.payload.sub, () => undefined) : undefined;
-  if (!userId) redirect("/login");
-  return userId;
+    const user = userId
+    ? await db.user.findUnique({ where: { id: userId }, select: { id: true } })
+    : null;
+  if (!user) redirect("/login");
+  return user.id;
 }

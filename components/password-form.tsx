@@ -1,9 +1,9 @@
 "use client";
 
+import { useTr } from "@/components/lang-provider";
 import { useState, useTransition } from "react";
 import { changePassword } from "@/app/profil/actions";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 const empty = { current: "", next: "", confirm: "" };
@@ -18,14 +18,15 @@ export function PasswordForm() {
   const [show, setShow] = useState(false);
   const [status, setStatus] = useState("");
   const [pending, start] = useTransition();
+  const tr = useTr();
   const { current, next, confirm } = values;
   const ready = current.length > 0 && next.length >= 8 && next === confirm;
   const success = status === "Password berhasil diganti.";
 
   const hint = {
     current: "",
-    next: next && next.length < 8 ? `Kurang ${8 - next.length} karakter lagi` : "Minimal 8 karakter",
-    confirm: confirm ? (confirm === next ? "Password cocok" : "Belum sama") : "",
+    next: next && next.length < 8 ? `${8 - next.length} ${tr("karakter lagi")}` : tr("Minimal 8 karakter"),
+    confirm: confirm ? tr(confirm === next ? "Password cocok" : "Belum sama") : "",
   };
 
   const submit = (e: React.FormEvent) => {
@@ -44,12 +45,10 @@ export function PasswordForm() {
   };
 
   return (
-    <Card>
-      <form onSubmit={submit} className="space-y-4">
-        <h2 className="text-lg font-bold">Ganti password</h2>
+      <form onSubmit={submit} className="w-full max-w-md space-y-4">
         {fields.map(([name, label, autoComplete]) => (
           <div key={name} className="space-y-1 text-sm">
-            <label htmlFor={name} className="font-semibold">{label}</label>
+            <label htmlFor={name} className="font-semibold">{tr(label)}</label>
             <Input id={name} type={show ? "text" : "password"} autoComplete={autoComplete} maxLength={72} required
               value={values[name]}
               onChange={(e) => { setStatus(""); setValues((v) => ({ ...v, [name]: e.target.value })); }} />
@@ -58,13 +57,12 @@ export function PasswordForm() {
         ))}
         <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
           <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="size-4 accent-primary" />
-          Tampilkan password
+          {tr("Tampilkan password")}
         </label>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-          <p role="status" className={success ? "text-sm font-semibold text-primary" : "text-sm font-semibold text-destructive"}>{status}</p>
-          <Button type="submit" className="ml-auto" disabled={pending || !ready}>{pending ? "Menyimpan..." : "Simpan password"}</Button>
+        <div className="flex flex-col gap-2 sm:flex-row-reverse sm:items-center sm:justify-end sm:gap-3">
+          <p role="status" className={success ? "text-sm font-semibold text-primary" : "text-sm font-semibold text-destructive"}>{tr(status)}</p>
+          <Button type="submit" className="w-full sm:w-auto" disabled={pending || !ready}>{tr(pending ? "Menyimpan..." : "Simpan password")}</Button>
         </div>
       </form>
-    </Card>
   );
 }

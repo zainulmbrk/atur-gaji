@@ -12,6 +12,7 @@ model User {
   budgets      Budget[]
   transactions Transaction[]
   wedding      Wedding?
+  goals        Goal[]
 }
 model Budget {
   id       String    @id @default(cuid())
@@ -75,4 +76,15 @@ model WeddingDeposit {
   wedding   Wedding @relation(fields: [weddingId], references: [userId], onDelete: Cascade)
   name      String
   amount    Int
+}
+
+model Goal {
+  id       String @id @default(cuid())
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name     String
+  amount   Int
+  deadline String // YYYY-MM
+  saved    Int    @default(0)
+  @@index([userId])
 }

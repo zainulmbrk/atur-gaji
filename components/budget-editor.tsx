@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/components/lang-provider";
 import { useState, useTransition } from "react";
 import { saveBudget } from "@/app/actions";
 import { LeaveGuard } from "@/components/leave-guard";
@@ -18,6 +19,7 @@ export function BudgetEditor({
   initial: Budget;
   isNew: boolean;
 }) {
+  const tr = useTr();
   const [budget, setBudget] = useState<Budget>(initial);
   const [status, setStatus] = useState("");
   const [saved, setSaved] = useState(() =>
@@ -44,10 +46,10 @@ export function BudgetEditor({
 
   const dirty = JSON.stringify(budget) !== saved;
   const lines = [
-    ["Pemasukan", total(budget.incomes)],
-    ["Pengeluaran", total(budget.expenses)],
-    ["Tabungan", budget.savings],
-    ["Tabungan nikah", budget.wedding],
+    [tr("Pemasukan"), total(budget.incomes)],
+    [tr("Pengeluaran"), total(budget.expenses)],
+    [tr("Tabungan"), budget.savings],
+    [tr("Tabungan target"), budget.wedding],
   ] as const;
 
   return (
@@ -55,30 +57,30 @@ export function BudgetEditor({
       <LeaveGuard when={JSON.stringify(budget) !== (saved || JSON.stringify(initial))} />
       <div className="space-y-4">
         <ExpenseList
-          title="Pemasukan"
-          addLabel="Tambah pemasukan"
+          title={tr("Pemasukan")}
+          addLabel={tr("Tambah pemasukan")}
           items={budget.incomes}
           onChange={(incomes) => set({ incomes })}
         />
         <ExpenseList
-          title="Pengeluaran"
-          addLabel="Tambah biaya"
+          title={tr("Pengeluaran")}
+          addLabel={tr("Tambah biaya")}
           items={budget.expenses}
           onChange={(expenses) => set({ expenses })}
         />
         <Card className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">Tabungan</h2>
+          <h2 className="font-bold">{tr("Tabungan")}</h2>
           <MoneyInput
-            label="Tabungan"
+            label={tr("Tabungan")}
             className="w-48"
             value={budget.savings}
             onChange={(savings) => set({ savings })}
           />
         </Card>
         <Card className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">Tabungan nikah</h2>
+          <h2 className="font-bold">{tr("Tabungan target")}</h2>
           <MoneyInput
-            label="Tabungan nikah"
+            label={tr("Tabungan target")}
             className="w-48"
             value={budget.wedding}
             onChange={(wedding) => set({ wedding })}
@@ -95,7 +97,7 @@ export function BudgetEditor({
           ))}
         </dl>
         <div className="border-border lg:border-t lg:pt-3" aria-live="polite">
-          <p className="text-sm">Sisa uang</p>
+          <p className="text-sm">{tr("Sisa uang")}</p>
           <p
             className={
               left < 0
@@ -107,10 +109,10 @@ export function BudgetEditor({
           </p>
         </div>
         <Button className="w-full" onClick={save} disabled={pending || !dirty}>
-          {pending ? "Menyimpan..." : dirty ? "Simpan" : "Tersimpan ✓"}
+          {pending ? tr("Menyimpan...") : dirty ? tr("Simpan") : tr("Tersimpan ✓")}
         </Button>
         <p role="status" className="text-center text-xs text-muted-foreground">
-          {status || (dirty ? "Ada perubahan belum disimpan" : "")}
+          {tr(status) || (dirty ? tr("Ada perubahan belum disimpan") : "")}
         </p>
       </Card>
     </div>
