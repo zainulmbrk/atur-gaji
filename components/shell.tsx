@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { logout } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getText } from "@/lib/i18n";
@@ -42,11 +41,8 @@ export async function Shell({
   return (
     <div className="min-h-screen md:grid md:grid-cols-[14rem_1fr]">
       {/* Bar atas, hanya di HP */}
-      <div className="flex items-center justify-between bg-foreground px-4 py-3 text-primary-foreground md:hidden">
+      <div className="bg-foreground px-4 py-3 text-primary-foreground md:hidden">
         <p className="text-lg font-extrabold">Atur Gaji</p>
-        <form action={logout}>
-          <Button type="submit" className="h-9 px-3">{t.logout}</Button>
-        </form>
       </div>
 
       {/* Sidebar, hanya di layar lebar */}
@@ -59,16 +55,13 @@ export async function Shell({
                 key={href}
                 href={`${href}?month=${month}`}
                 aria-current={href === active ? "page" : undefined}
-                className={cn("flex items-center gap-3 rounded-md px-3 py-2 hover:bg-primary", href === active && "bg-primary font-bold")}
+                className={cn("flex items-center gap-3 rounded-md px-3 py-2 hover:bg-primary", href === "/profil" && "mt-auto", href === active && "bg-primary font-bold")}
               >
                 <Icon path={icon} />
                 {label(href)}
               </Link>
             ))}
           </nav>
-          <form action={logout}>
-            <Button type="submit" className="w-full">{t.logout}</Button>
-          </form>
         </div>
       </aside>
 

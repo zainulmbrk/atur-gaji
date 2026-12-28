@@ -1,6 +1,8 @@
+import { logout } from "@/app/actions";
 import { setLanguage } from "@/app/bahasa";
 import { PasswordForm } from "@/components/password-form";
 import { Shell } from "@/components/shell";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { requireUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -58,6 +60,9 @@ export default async function Page() {
           </div>
           <PasswordForm />
         </section>
+        <form action={logout} className="p-4 sm:flex sm:justify-end sm:px-6">
+          <Button type="submit" variant="ghost" className="w-full border border-border sm:w-auto sm:px-8">{t.logout}</Button>
+        </form>
       </Card>
     </Shell>
   );
