@@ -15,6 +15,15 @@ const menu = [
   ["/profil", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"],
 ] as const;
 
+function Icon({ path }: { path: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
+      <path d={path} />
+    </svg>
+  );
+}
+
 export async function Shell({
   active,
   month,
@@ -45,13 +54,14 @@ export async function Shell({
         <div className="sticky top-0 flex h-screen flex-col gap-2 p-4">
           <p className="mb-6 text-lg font-extrabold">Atur Gaji</p>
           <nav className="flex flex-1 flex-col gap-1 text-sm">
-            {menu.map(([href]) => (
+            {menu.map(([href, icon]) => (
               <Link
                 key={href}
                 href={`${href}?month=${month}`}
                 aria-current={href === active ? "page" : undefined}
-                className={cn("rounded-md px-3 py-2 hover:bg-primary", href === active && "bg-primary font-bold")}
+                className={cn("flex items-center gap-3 rounded-md px-3 py-2 hover:bg-primary", href === active && "bg-primary font-bold")}
               >
+                <Icon path={icon} />
                 {label(href)}
               </Link>
             ))}
@@ -98,10 +108,7 @@ export async function Shell({
               href === active ? "font-bold text-primary" : "text-muted-foreground",
             )}
           >
-            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-              strokeLinecap="round" strokeLinejoin="round" className="size-5">
-              <path d={icon} />
-            </svg>
+            <Icon path={icon} />
             {label(href)}
           </Link>
         ))}
