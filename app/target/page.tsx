@@ -8,7 +8,7 @@ import { rupiah } from "@/lib/budget";
 import { db } from "@/lib/db";
 import { getText } from "@/lib/i18n";
 import { translate } from "@/lib/phrases";
-import { addDeposit, addGoal, deleteGoal } from "./actions";
+import { addDeposit, addGoal, deleteGoal, deleteWedding } from "./actions";
 
 function Progress({ saved, amount }: { saved: number; amount: number }) {
   const percent = amount ? Math.min(100, Math.floor((saved / amount) * 100)) : 0;
@@ -74,6 +74,12 @@ export default async function Page() {
                 </div>
                 <Progress saved={collected} amount={wedding.target} />
                 <Link href="/nikah" className="inline-block text-sm font-semibold text-primary underline">{tr("Lihat rincian dan setor")}</Link>
+                <details className="text-sm">
+                  <summary className="w-fit cursor-pointer text-muted-foreground">{tr("Hapus impian")}</summary>
+                  <form action={deleteWedding}>
+                    <Button type="submit" variant="ghost">{tr("Ya, hapus")} {tr("Nikah")}</Button>
+                  </form>
+                </details>
               </section>
             )}
             {goals.map((g) => {

@@ -33,3 +33,11 @@ export async function deleteGoal(id: string) {
   await db.goal.deleteMany({ where: { id, userId } });
   revalidatePath("/target");
 }
+
+export async function deleteWedding() {
+  const userId = await requireUserId();
+  // rincian biaya dan setoran ikut terhapus (cascade); setoran di anggaran bulanan tetap
+  await db.wedding.deleteMany({ where: { userId } });
+  revalidatePath("/target");
+  revalidatePath("/nikah");
+}
