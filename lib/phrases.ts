@@ -1,6 +1,10 @@
 export type Lang = "id" | "en";
 
 const en: Record<string, string> = {
+  "Server sedang sibuk. Coba lagi sebentar.": "The server is busy. Please try again shortly.",
+  "Ada gangguan": "Something went wrong",
+  "Data tidak bisa dimuat. Coba lagi sebentar.": "We could not load your data. Please try again shortly.",
+  "Coba lagi": "Try again",
   "Tambah impian": "Add goal",
   "Nama impian": "Goal name",
   "Motor, umrah, rumah": "Motorbike, umrah, house",

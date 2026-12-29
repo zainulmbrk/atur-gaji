@@ -17,15 +17,21 @@ export async function authenticate(mode: "login" | "register", _: string, form: 
   const parsed = credentials.safeParse(Object.fromEntries(form));
   if (!parsed.success) return "Isi email yang valid dan password minimal 8 karakter.";
   const { email, password } = parsed.data;
-  let user = await db.user.findUnique({ where: { email } });
+  try {
+    let user = await db.user.findUnique({ where: { email } });
 
-  if (mode === "register") {
-    if (user) return "Email sudah terdaftar. Silakan masuk.";
-    user = await db.user.create({ data: { email, passwordHash: await bcrypt.hash(password, 12) } });
-  } else if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
-    return "Email atau password salah.";
+    if (mode === "register") {
+      if (user) return "Email sudah terdaftar. Silakan masuk.";
+      user = await db.user.create({ data: { email, passwordHash: await bcrypt.hash(password, 12) } });
+    } else if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      return "Email atau password salah.";
+    }
+    await createSession(user.id);
+  } catch (error) {
+    console.error("authenticate", error);
+    return "Server sedang sibuk. Coba lagi sebentar.";
   }
-  await createSession(user.id);
+  // redirect harus di luar try karena bekerja dengan melempar error
   redirect("/");
 }
 
